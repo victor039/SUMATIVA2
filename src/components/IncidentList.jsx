@@ -1,6 +1,10 @@
 import IncidentCard from "./IncidentCard";
 
-function IncidentList({ incidents, deleteIncident }) {
+function IncidentList({
+  incidents,
+  deleteIncident,
+  setEditingIncident
+}) {
   return (
     <div className="list">
       {incidents.length === 0 ? (
@@ -13,6 +17,7 @@ function IncidentList({ incidents, deleteIncident }) {
             key={incident.id}
             incident={incident}
             deleteIncident={deleteIncident}
+            setEditingIncident={setEditingIncident}
           />
         ))
       )}

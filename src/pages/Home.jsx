@@ -10,6 +10,9 @@ function Home() {
   const [incidents, setIncidents] = useState([]);
   const [modal, setModal] = useState(false);
 
+  // NUEVO
+  const [editingIncident, setEditingIncident] = useState(null);
+
   useEffect(() => {
     const data =
       JSON.parse(localStorage.getItem("incidents")) || [];
@@ -24,6 +27,7 @@ function Home() {
     );
   }, [incidents]);
 
+  // AGREGAR
   const addIncident = (incident) => {
     const newIncident = {
       ...incident,
@@ -39,6 +43,7 @@ function Home() {
     }, 2500);
   };
 
+  // ELIMINAR
   const deleteIncident = (id) => {
     const updated = incidents.filter(
       (item) => item.id !== id
@@ -47,21 +52,51 @@ function Home() {
     setIncidents(updated);
   };
 
+  // ACTUALIZAR
+  const updateIncident = (updatedIncident) => {
+    const updated = incidents.map((incident) =>
+      incident.id === updatedIncident.id
+        ? updatedIncident
+        : incident
+    );
+
+    setIncidents(updated);
+
+    setEditingIncident(null);
+
+    setModal(true);
+
+    setTimeout(() => {
+      setModal(false);
+    }, 2500);
+  };
+
   return (
     <div className="container">
       <Header />
 
-      <IncidentForm addIncident={addIncident} />
+      <IncidentForm
+        addIncident={addIncident}
+        editingIncident={editingIncident}
+        updateIncident={updateIncident}
+      />
 
       <IncidentList
         incidents={incidents}
         deleteIncident={deleteIncident}
+        setEditingIncident={setEditingIncident}
       />
 
       <Chat />
 
       {modal && (
-        <Modal message="Incidencia registrada correctamente" />
+        <Modal
+          message={
+            editingIncident
+              ? "Incidencia actualizada"
+              : "Incidencia registrada correctamente"
+          }
+        />
       )}
     </div>
   );

@@ -1,25 +1,45 @@
-import { FaTrash } from "react-icons/fa";
+import { FaTrash, FaEdit } from "react-icons/fa";
+
 import PriorityBadge from "./PriorityBadge";
 import StatusBadge from "./StatusBadge";
 
-function IncidentCard({ incident, deleteIncident }) {
+function IncidentCard({
+  incident,
+  deleteIncident,
+  setEditingIncident
+}) {
   return (
     <div className="card">
       <div className="card-top">
         <h3>{incident.title}</h3>
 
-        <button
-          onClick={() => deleteIncident(incident.id)}
-        >
-          <FaTrash />
-        </button>
+        <div className="actions">
+          <button
+            className="edit-btn"
+            onClick={() =>
+              setEditingIncident(incident)
+            }
+          >
+            <FaEdit />
+          </button>
+
+          <button
+            className="delete-btn"
+            onClick={() =>
+              deleteIncident(incident.id)
+            }
+          >
+            <FaTrash />
+          </button>
+        </div>
       </div>
 
       <p>{incident.description}</p>
 
       <div className="info">
         <span>
-          <strong>Tipo:</strong> {incident.type}
+          <strong>Tipo:</strong>
+          {incident.type}
         </span>
 
         <span>

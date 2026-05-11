@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function IncidentForm({ addIncident }) {
+function IncidentForm({
+  addIncident,
+  editingIncident,
+  updateIncident
+}) {
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -12,6 +16,12 @@ function IncidentForm({ addIncident }) {
     status: "Reportado"
   });
 
+  useEffect(() => {
+    if (editingIncident) {
+      setForm(editingIncident);
+    }
+  }, [editingIncident]);
+
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -22,7 +32,21 @@ function IncidentForm({ addIncident }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    addIncident(form);
+    if (
+      !form.title ||
+      !form.description ||
+      !form.location ||
+      !form.user
+    ) {
+      alert("Completa todos los campos");
+      return;
+    }
+
+    if (editingIncident) {
+      updateIncident(form);
+    } else {
+      addIncident(form);
+    }
 
     setForm({
       title: "",
@@ -113,7 +137,9 @@ function IncidentForm({ addIncident }) {
       </select>
 
       <button type="submit">
-        Registrar Incidencia
+        {editingIncident
+          ? "Actualizar Incidencia"
+          : "Registrar Incidencia"}
       </button>
     </form>
   );
